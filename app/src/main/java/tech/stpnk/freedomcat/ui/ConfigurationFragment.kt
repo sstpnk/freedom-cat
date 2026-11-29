@@ -333,9 +333,11 @@ class ConfigurationFragment @JvmOverloads constructor(
             ProfileManager.removeListener(adapter)
         }
 
-        super.onDestroy()
+        if (undoManagerDelegate.isInitialized()) {
+            undoManager.flush()
+        }
 
-        undoManager.flush()
+        super.onDestroy()
     }
 
     override fun onKeyDown(ketCode: Int, event: KeyEvent): Boolean {
@@ -999,7 +1001,8 @@ class ConfigurationFragment @JvmOverloads constructor(
         }
     }
 
-    private val undoManager by lazy { UndoSnackbarManager<Any>(activity as MainActivity, adapter) }
+    private val undoManagerDelegate = lazy { UndoSnackbarManager<Any>(requireActivity() as MainActivity, adapter) }
+    private val undoManager by undoManagerDelegate
 
     private fun sortedProfiles(group: ProxyGroup): MutableList<ProxyEntity> {
         var newProfiles = AppDatabase.proxyDao.getByGroup(group.id).toMutableList()
