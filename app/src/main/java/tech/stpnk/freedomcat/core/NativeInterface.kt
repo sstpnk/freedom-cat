@@ -92,6 +92,7 @@ class NativeInterface : BoxPlatformInterface, AppInterface {
                 val id = data.proxy!!.config.profileTagMap
                     .filterValues { it == tag }.keys.firstOrNull() ?: -1
                 val ent = AppDatabase.proxyDao.getById(id) ?: return@runOnDefaultDispatcher
+                DataStore.currentProfile = id
                 // traffic & title
                 data.proxy?.apply {
                     looper?.selectMain(id)

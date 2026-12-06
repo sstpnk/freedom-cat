@@ -42,6 +42,7 @@ class BaseService {
     interface ExpectedException
 
     class Data internal constructor(private val service: Interface) {
+        @Volatile
         var state = State.Stopped
         var proxy: ProxyInstance? = null
         var notification: ServiceNotification? = null
@@ -80,6 +81,7 @@ class BaseService {
 
         val binder = Binder(this)
         var connectingJob: Job? = null
+        var autoSwitchJob: Job? = null
 
         fun changeState(s: State, msg: String? = null) {
             if (state == s && msg == null) return
@@ -233,6 +235,9 @@ class BaseService {
         }
 
         fun stopRunner(restart: Boolean = false, msg: String? = null) {
+            val autoSwitchJob = data.autoSwitchJob
+            autoSwitchJob?.cancel()
+            data.autoSwitchJob = null
             DataStore.baseService = null
             DataStore.vpnService = null
 
@@ -245,6 +250,7 @@ class BaseService {
 
             runOnMainDispatcher {
                 data.connectingJob?.cancelAndJoin() // ensure stop connecting first
+                autoSwitchJob?.join()
                 // we use a coroutineScope here to allow clean-up in parallel
                 coroutineScope {
                     killProcesses()
@@ -274,8 +280,8 @@ class BaseService {
 
         suspend fun preInit() {
             DefaultNetworkListener.start(this) {
+                FreedomCatApp.underlyingNetwork = it
                 FreedomCatApp.connectivity.getLinkProperties(it)?.also { link ->
-                    FreedomCatApp.underlyingNetwork = it
                     DataStore.vpnService?.updateUnderlyingNetwork()
                     //
                     val oldName = upstreamInterfaceName
@@ -372,6 +378,10 @@ class BaseService {
 
                     startProcesses()
                     data.changeState(State.Connected)
+
+                    data.autoSwitchJob = runOnDefaultDispatcher {
+                        AutoSwitchMonitor(this@Interface).run()
+                    }
 
                     lateInit()
                 } catch (_: CancellationException) { // if the job was cancelled, it is canceller's responsibility to call stopRunner

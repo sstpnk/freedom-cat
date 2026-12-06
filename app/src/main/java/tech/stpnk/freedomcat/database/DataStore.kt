@@ -44,6 +44,10 @@ object DataStore : OnPreferenceDataStoreChangeListener {
 
     var runningTest = false
 
+    var autoSwitchEnabled by configurationStore.boolean("autoSwitchEnabled")
+    var autoSwitchInterval by configurationStore.int("autoSwitchInterval") { 3 }
+    var autoSwitchProfiles by configurationStore.string("autoSwitchProfiles") { "" }
+
     fun currentGroupId(): Long {
         val currentSelected = configurationStore.getLong(Key.PROFILE_GROUP, -1)
         if (currentSelected > 0L && AppDatabase.groupDao.getById(currentSelected) != null) {

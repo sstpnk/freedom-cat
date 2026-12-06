@@ -511,4 +511,9 @@
 <string name="ws_path">Путь к WebSocket</string>
 <string name="xtls_flow">Flow (подпротокол VLESS)</string>
 <string name="yes">Да</string>
+    <string name="auto_switch">Автопереключение</string>
+    <string name="auto_switch_enabled">Включить автопереключение</string>
+    <string name="auto_switch_interval">Интервал проверки (минут, 1–720)</string>
+    <string name="auto_switch_profiles">Резервные серверы</string>
+    <string name="auto_switch_unavailable">Выбранные резервные серверы недоступны</string>
 </resources>

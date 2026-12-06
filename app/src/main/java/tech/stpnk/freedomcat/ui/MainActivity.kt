@@ -410,6 +410,7 @@ class MainActivity : ThemedActivity(),
                 displayFragment(createConfigurationFragment())
             }
 
+            R.id.nav_auto_switch -> displayFragment(AutoSwitchFragment())
             R.id.nav_route -> displayFragment(RouteFragment())
             R.id.nav_settings -> displayFragment(SettingsFragment())
             R.id.nav_backup -> displayFragment(BackupFragment())

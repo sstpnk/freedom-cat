@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <include layout="@layout/layout_appbar" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:id="@+id/auto_switch_content" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/auto_switch_enabled"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/auto_switch_enabled" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="@string/auto_switch_interval" />
+            <EditText android:id="@+id/auto_switch_interval" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="number" android:maxLength="3"
+                android:selectAllOnFocus="true" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="@string/auto_switch_profiles"
+                android:textStyle="bold" />
+            <LinearLayout android:id="@+id/auto_switch_list" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

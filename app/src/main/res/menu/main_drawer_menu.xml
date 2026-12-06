@@ -8,6 +8,11 @@
             android:title="@string/menu_configuration" />
 
         <item
+            android:id="@+id/nav_auto_switch"
+            android:icon="@drawable/ic_baseline_speed_24"
+            android:title="@string/auto_switch" />
+
+        <item
             android:id="@+id/nav_app_proxy"
             android:icon="@drawable/ic_baseline_vpn_key_24"
             android:title="@string/vpn_mode" />

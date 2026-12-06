@@ -933,13 +933,11 @@ class ConfigurationFragment @JvmOverloads constructor(
     }
 
     @OptIn(DelicateCoroutinesApi::class)
-    fun urlTest() {
+    fun urlTest(group: ProxyGroup = DataStore.currentGroup()) {
         if (DataStore.runningTest) return else DataStore.runningTest = true
         val test = TestDialog()
         val dialog = test.builder.show()
         val testJobs = mutableListOf<Job>()
-        val group = DataStore.currentGroup()
-
         val mainJob = runOnDefaultDispatcher {
             val profilesList = AppDatabase.proxyDao.getByGroup(group.id)
             test.proxyN = profilesList.size
@@ -987,7 +985,7 @@ class ConfigurationFragment @JvmOverloads constructor(
                         Logs.w(e)
                     }
                 }
-                GroupManager.postReload(DataStore.currentGroupId())
+                GroupManager.postReload(group.id)
                 DataStore.runningTest = false
             }
         }
@@ -1352,6 +1350,7 @@ class ConfigurationFragment @JvmOverloads constructor(
         val editButton = binding.edit
         val optionsButton = binding.options
         val updateButton = binding.groupUpdate
+        val testButton = binding.groupTest
         val subscriptionUpdateProgress = binding.subscriptionUpdateProgress
 
         override fun onMenuItemClick(item: MenuItem): Boolean {
@@ -1446,6 +1445,9 @@ class ConfigurationFragment @JvmOverloads constructor(
             updateButton.setOnClickListener {
                 GroupUpdater.startUpdate(proxyGroup, true)
             }
+
+            testButton.isVisible = proxyGroup.type == GroupType.SUBSCRIPTION && !select
+            testButton.setOnClickListener { urlTest(proxyGroup) }
 
             optionsButton.setOnClickListener {
                 selectedGroup = proxyGroup

@@ -341,6 +341,11 @@
     <string name="always_show_address_sum">Always display the server address on the configuration
         card</string>
     <string name="clear_traffic_statistics">Clear traffic statistics</string>
+    <string name="auto_switch">Automatic switching</string>
+    <string name="auto_switch_enabled">Enable automatic switching</string>
+    <string name="auto_switch_interval">Check interval (minutes, 1–720)</string>
+    <string name="auto_switch_profiles">Backup servers</string>
+    <string name="auto_switch_unavailable">No selected backup server is available</string>
     <string name="connection_test">Connection test</string>
     <string name="connection_test_clear_results">Clear test results</string>
     <string name="connection_test_tcp_ping" translatable="false">TCPing</string>

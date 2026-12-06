@@ -96,13 +96,23 @@
                 app:srcCompat="@drawable/ic_baseline_refresh_24" />
 
             <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/group_test"
+                android:layout_width="@dimen/tv_icon_touch_size"
+                android:layout_height="@dimen/tv_icon_touch_size"
+                android:layout_gravity="top"
+                android:background="@drawable/tv_icon_button_background"
+                android:contentDescription="@string/connection_test_url_test"
+                android:focusable="true"
+                android:padding="@dimen/tv_icon_padding"
+                app:srcCompat="@drawable/ic_baseline_speed_24" />
+
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/options"
                 android:layout_width="@dimen/tv_icon_touch_size"
                 android:layout_height="@dimen/tv_icon_touch_size"
                 android:layout_gravity="top"
                 android:background="@drawable/tv_icon_button_background"
                 android:focusable="true"
-                android:nextFocusLeft="@+id/content"
                 android:padding="@dimen/tv_icon_padding"
                 app:srcCompat="@drawable/ic_baseline_more_vert_24" />
 
